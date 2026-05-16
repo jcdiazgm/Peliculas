@@ -1,0 +1,59 @@
+﻿@page "/bind-after"
+@rendermode InteractiveServer
+
+
+<h3>Bind After</h3>
+
+<input @bind="busqueda" @bind:after="Buscar" @bind:event="oninput" placeholder="Buscar personas..." />
+
+@if(string.IsNullOrEmpty(busqueda))
+{
+    if(cargando)
+    {
+        <Cargando />
+    }
+    else
+    {
+        <p>Personas encontradas : </p>
+        <ul>
+            @foreach(var persona in personasEncontradas)
+            {
+                <li @key="persona">@persona</li>
+            }   
+        </ul>
+    }
+}
+else
+{
+    <p>Resultados para "@busqueda":</p>
+    <ul>
+        @foreach (var persona in personasEncontradas)
+        {
+            <li>@persona</li>
+        }
+    </ul>
+}
+
+@code {
+    private string busqueda = string.Empty;
+    private List<string> personasEncontradas = [];
+    private bool cargando = false;
+
+    private async Task Buscar()
+    {
+        cargando = true;
+        var personas = new List<string>
+        {
+            "Juan Pérez",
+            "María Gómez",
+            "Juan Rodríguez",
+            "Ana Maria Martínez",
+            "Luis Fernández"
+        };
+
+        await Task.Delay(TimeSpan.FromSeconds(1));
+
+        personasEncontradas = personas.Where(p => p.Contains(busqueda, StringComparison.InvariantCultureIgnoreCase)).ToList();
+        cargando = false;
+    }
+}

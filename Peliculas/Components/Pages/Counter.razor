@@ -1,0 +1,23 @@
+﻿@page "/counter"
+@rendermode InteractiveServer
+
+<PageTitle>Counter (@currentCount)</PageTitle>
+
+<h1>Contador</h1>
+
+<p role="status">Contador actual: @currentCount</p>
+
+@* <SectionContent SectionName="top-bar">
+    <p>Singleton: @servicioSingleton.Valor</p>
+</SectionContent> *@
+
+<p>Singleton: @servicioSingleton.Valor</p>
+<p>Transient: @servicioTransient.Valor</p>
+<p>Scoped: @servicioScoped.Valor</p>
+
+<button class="btn btn-primary" @onclick="IncrementCount">Presioname</button>
+<button class="btn btn-primary" @onclick="IncrementCountJavaScript">Desde JavaScript</button>
+
+
+<ListadoPeliculas Peliculas="futurosEstrenos" />
+

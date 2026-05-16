@@ -1,0 +1,60 @@
+﻿@using Peliculas.Utilidades
+@inject IJSRuntime JS
+
+<ListadoGenerico Listado="peliculas">
+    <PeliculaIndividual @key="context.Id" Pelicula="context" EliminarPelicula="EliminarPelicula" />
+</ListadoGenerico>
+
+<BPBoton />
+
+@code {
+    [Parameter, EditorRequired] public List<Pelicula>? Peliculas { get; set; }
+
+    private List<Pelicula> peliculas { get; set; } = null!;
+
+    protected override void OnInitialized()
+    {
+        Console.WriteLine("OnInitialized");
+        peliculas = Peliculas!;
+    }
+
+    protected override void OnParametersSet()
+    {
+        Console.WriteLine("OnParametersSet");
+        peliculas = Peliculas!;
+    }
+
+    public override async Task SetParametersAsync(ParameterView parameters)
+    {
+        Console.WriteLine("SetParameterAsync");
+        await base.SetParametersAsync(parameters);
+        // peliculas = Peliculas!;
+    }
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        Console.WriteLine($"OnAfterRender: {firstRender}");
+    }
+
+    protected override bool ShouldRender()
+    {
+        Console.WriteLine("Should render");
+        return true;
+    }
+
+    private async Task EliminarPelicula(Pelicula pelicula)
+    {
+        var mensaje = $"¿Estáis seguros que desean eliminar la película '{pelicula.Titulo}'?";
+        var confirmacion = await JS.Confirm(mensaje);
+
+        if (!confirmacion)
+        {
+            return;
+        }
+        else
+        {
+            Console.WriteLine($"Eliminando película: {pelicula.Titulo}");
+            peliculas!.Remove(pelicula);
+        }
+    }
+}

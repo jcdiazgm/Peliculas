@@ -1,0 +1,32 @@
+﻿@typeparam T
+
+@if(Listado is null)
+{
+    @Cargando
+}
+else if (Listado.Count == 0)
+{
+    @NoHayRegistros
+}
+else
+{
+    <div>
+        @foreach (var item in Listado)
+        {
+            @ChildContent(item)
+        }
+    </div>
+}
+)
+
+@code {
+    [Parameter, EditorRequired] 
+    public required List<T> Listado { get; set; }
+    [Parameter]
+    public RenderFragment? Cargando { get; set; } = @<Cargando />;
+    [Parameter]
+    public RenderFragment? NoHayRegistros { get; set; } = @<text>No hay películas en el catálogo...</text>;
+    [Parameter, EditorRequired]
+    public RenderFragment<T> ChildContent { get; set; } = null!;
+
+}

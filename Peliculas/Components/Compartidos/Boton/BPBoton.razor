@@ -1,0 +1,50 @@
+﻿
+<button @attributes="AtributosAdicionales" 
+        type="@Tipo.ToString()"
+        disabled="@Disabled" 
+        class="@ClaseCSS"
+        @onclick="OnClick">
+    @ChildContent
+</button>
+
+@code {
+    // [Parameter] public required string Texto { get; set; } = "Enviar";
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter] public TipoBoton Tipo { get; set; } = TipoBoton.Button;
+    [Parameter] public Tamaño Tamaño { get; set; } = Tamaño.Mediano;
+    [Parameter] public Variante Variante { get; set; } = Variante.Primario;
+    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AtributosAdicionales { get; set; }
+    [Parameter] public EventCallback OnClick { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; } = @<text>Enviar</text>;
+
+    private string ClaseCSS
+    {
+        get
+        {
+            string[] clases = [
+                "btn",
+                Variante switch
+                {
+                    Variante.Primario => "btn-primary",
+                    Variante.Secundario => "btn-secondary",
+                    Variante.Exito => "btn-success",
+                    Variante.Advertencia => "btn-warning",  
+                    Variante.Error => "btn-danger",
+                    _ => "btn-primary"
+                }, 
+                Tamaño switch
+                {
+                    Tamaño.Pequeño => "btn-sm",
+                    Tamaño.Mediano => "btn-md",
+                    Tamaño.Grande => "btn-lg",
+                    _ => "btn-md"
+                }
+            ];
+
+            return string.Join(" ", clases);
+        }
+    }
+
+
+
+}
