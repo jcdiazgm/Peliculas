@@ -1,64 +1,21 @@
 ﻿@page "/"
 @attribute [StreamRendering]
-@rendermode InteractiveServer
-@inject ServicioSingleton servicioSingleton
 @inject IServicioPeliculas servicioPeliculas
 
 <PageTitle>Home</PageTitle>
 
-<HeadContent>
-    <meta name="description" content="Página de inicio de la aplicación de películas" />
-</HeadContent>
+<h3>En cartelera</h3>
+<ListadoPeliculas Peliculas="enCartelera" />
 
-<p>Singleton count: @servicioSingleton.Valor</p>
-
-<BPBoton id="mi-boton" name="mi-botoncito" OnClick="ManejarClick"/>
-<BPBoton onclick="@(() => ManejarClick("Accionaste el Botón II"))" >
-    Hola cacerola...
-</BPBoton>
-<hr />
-
-<input type="checkbox" @bind="mostrarPeliculas" />
-Mostrar películas
-
-@if (mostrarPeliculas)
-{
-    <h3>En cartelera</h3>
-    <ListadoPeliculas Peliculas="enCartelera" />
-
-    <h3>Futuros lanzamientos</h3>
-    <ListadoPeliculas Peliculas="futurosLanzamientos" />
-}
-
+<h3>Futuros lanzamientos</h3>
+<ListadoPeliculas Peliculas="futurosLanzamientos" />
 
 @code{
-
-    private bool mostrarPeliculas = true;
-
-    protected override async Task OnAfterRenderAsync(bool firstRender)
+    protected override void OnInitialized()
     {
-        if (!firstRender)
-        {
-            return;
-        }
-
-        Console.WriteLine("OnAfterRender");
-        await Task.Delay(TimeSpan.FromSeconds(2));
-
         enCartelera = servicioPeliculas.ObtenerPeliculas();
-
         futurosLanzamientos = servicioPeliculas.ObtenerPeliculas();
-
-        StateHasChanged();
     }
-
-    private void ManejarClick()
-    {
-        Console.WriteLine("Evento enviado desde el componente Padre");
-        mostrarPeliculas = !mostrarPeliculas;
-    }
-
-    private void ManejarClick(string mensaje) => Console.WriteLine(mensaje);
 
     private List<Pelicula>? enCartelera = null;
     private List<Pelicula>? futurosLanzamientos = null;

@@ -1,12 +1,10 @@
-﻿<p>Título: <b>@Pelicula.Titulo</b>
-    <BPBoton Variante="Variante.Error" Texto="Eliminar" OnClick="@(() => EliminarPelicula.InvokeAsync(Pelicula))" >
-        Borrar
-    </BPBoton>
-</p>
-<p>Fecha lanzamiento: <b>@Pelicula.FechaLanzamiento.ToString("dd MMM yyyy")</b></p>
-<hr />
+﻿<img src="@Pelicula.PosterUrl" class="img-fluid mb-2 w-100" style="height: 300px" />
+<div class="card-body p-2">
+    <div class="fw-semibold">
+        @Pelicula.Titulo
+    </div>
+</div>
 
 @code {
     [Parameter, EditorRequired] public required Pelicula Pelicula { get; set; }
-    [Parameter] public EventCallback<Pelicula> EliminarPelicula { get; set; }
 }
